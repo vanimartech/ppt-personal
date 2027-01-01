@@ -1,0 +1,246 @@
+<!doctype html>
+<!-- ppt-personal by vanimartech, MIT License -->
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>夜市教你的注意力課</title>
+<style>
+/* 1. STYLE SHEET OF THE DECK. Change the values here to restyle every slide. */
+:root {
+  --paper: #f7ecd8;  --ink: #1d1a26;  --base: #1f2544;
+  --signal: #cf3327; /* one meaning only: look here */
+  --extra: #2c7a5b;  --glow: #ffb52e;  --wire: #6b6f8c;
+  --head: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+  --text: "Segoe UI", "Helvetica Neue", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --edge: 6;         /* margin, in units */
+  --pace: .6s;  --gap: .13s;
+}
+
+/* 2. ENGINE. One unit (--u) is 1% of the slide width. A slide is 100 x 56.25 units. */
+/* :where() keeps these defaults weak, so any class you write for a slide wins. */
+* { box-sizing: border-box; margin: 0; }
+body { background: #000; }
+.deck { --u: min(1vw, 1.77778vh); width: calc(100 * var(--u)); margin: auto; }
+:where(.deck > section) {
+  position: relative; overflow: hidden;
+  width: calc(100 * var(--u)); height: calc(56.25 * var(--u));
+  padding: calc(var(--edge) * var(--u));
+  background: var(--paper); color: var(--ink);
+  font: 400 calc(2.1 * var(--u)) / 1.55 var(--text);
+}
+:where(.deck) :where(h1, h2) { font-family: var(--head); font-weight: 900; line-height: 1.15; text-wrap: balance; }
+:where(.deck h1) { font-size: calc(8 * var(--u)); }
+:where(.deck h2) { font-size: calc(5 * var(--u)); }
+.deck img { max-width: 100%; }
+@media screen {
+  .playing { overflow: hidden; height: 100%; }
+  .playing .deck { position: fixed; inset: 0; height: calc(56.25 * var(--u)); }
+  .playing .deck > section { position: absolute; inset: 0; visibility: hidden; }
+  .playing .deck > section[data-live] { visibility: visible; }
+  .playing [data-live] [data-in] { animation: arrive var(--pace) cubic-bezier(.2, .8, .2, 1) backwards; animation-delay: calc(var(--n, 0) * var(--gap)); }
+  @keyframes arrive { from { opacity: 0; translate: 0 calc(2.5 * var(--u)); } }
+  .writing [contenteditable] { outline: 2px dashed var(--signal); outline-offset: 4px; }
+  .trouble { outline: 4px solid #f0f !important; }
+}
+@media (prefers-reduced-motion: reduce) { .deck * { animation: none !important; } }
+@page { size: 1280px 720px; margin: 0; }
+@media print {
+  .deck { --u: 12.8px; }
+  .deck > section { break-inside: avoid; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
+
+/* 3. SLIDES */
+.deck > section { padding-top: calc(11 * var(--u)); }
+.night { background: var(--base); color: var(--paper); }
+.red { background: var(--signal); color: var(--paper); }
+.deck p { max-width: calc(46 * var(--u)); }
+mark { background: none; color: var(--glow); }
+
+/* The one memorable thing: a string of lanterns that lights up as the talk moves on */
+.deck { position: relative; }
+.string { position: absolute; z-index: 2; top: 0; left: 50%; translate: -50% 0; width: calc(100 * var(--u)); height: calc(7 * var(--u)); display: flex; justify-content: space-between; padding: 0 calc(6 * var(--u)); pointer-events: none; }
+.string::before { content: ""; position: absolute; left: 0; right: 0; top: calc(1.4 * var(--u)); border-top: calc(.18 * var(--u)) solid var(--wire); }
+.string i { position: relative; width: calc(3.4 * var(--u)); height: calc(3.9 * var(--u)); margin-top: calc(2 * var(--u)); border-radius: 44%; background: var(--wire); transition: background .5s; }
+.string i::before { content: ""; position: absolute; left: 30%; right: 30%; top: calc(-.7 * var(--u)); height: calc(.8 * var(--u)); background: var(--wire); }
+.deck[data-page="1"] .string i:nth-of-type(-n+1),
+.deck[data-page="2"] .string i:nth-of-type(-n+2),
+.deck[data-page="3"] .string i:nth-of-type(-n+3),
+.deck[data-page="4"] .string i:nth-of-type(-n+4),
+.deck[data-page="5"] .string i:nth-of-type(-n+5),
+.deck[data-page="6"] .string i:nth-of-type(-n+6) { background: var(--glow); }
+
+.cover h1 { font-size: calc(8.4 * var(--u)); margin-top: calc(1 * var(--u)); max-width: calc(80 * var(--u)); }
+.cover p { max-width: none; margin-top: calc(3 * var(--u)); font-size: calc(2.5 * var(--u)); }
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: calc(6 * var(--u)); align-items: center; }
+.split p { margin-top: calc(2.5 * var(--u)); }
+.board { height: calc(36 * var(--u)); background: var(--signal); color: var(--paper); display: grid; place-content: center; text-align: center; font: 900 calc(8 * var(--u)) / 1.1 var(--head); border: calc(.9 * var(--u)) solid var(--base); }
+.path { position: absolute; left: calc(6 * var(--u)); right: calc(6 * var(--u)); bottom: calc(7 * var(--u)); display: flex; align-items: end; gap: calc(1.2 * var(--u)); padding: 0; list-style: none; font-weight: 700; }
+.path li { flex: 1; padding: calc(1.2 * var(--u)) calc(1.4 * var(--u)); background: var(--glow); color: var(--ink); }
+.path li:nth-child(1) { height: calc(8 * var(--u)); } .path li:nth-child(2) { height: calc(11.5 * var(--u)); } .path li:nth-child(3) { height: calc(15 * var(--u)); } .path li:nth-child(4) { height: calc(18.5 * var(--u)); background: var(--signal); color: var(--paper); }
+.tag { position: absolute; right: calc(8 * var(--u)); top: calc(15 * var(--u)); width: calc(34 * var(--u)); height: calc(30 * var(--u)); background: var(--paper); color: var(--signal); display: grid; place-content: center; text-align: center; font: 900 calc(14 * var(--u)) / 1 var(--head); rotate: -6deg; clip-path: polygon(14% 0, 100% 0, 100% 100%, 14% 100%, 0 50%); }
+.tag small { display: block; margin-top: calc(1.5 * var(--u)); font: 700 calc(2.2 * var(--u)) / 1.3 var(--text); color: var(--ink); }
+.price h2, .price p { max-width: calc(42 * var(--u)); } .price p { margin-top: calc(2.5 * var(--u)); }
+.queue { position: absolute; left: calc(6 * var(--u)); right: 0; bottom: 0; height: calc(20 * var(--u)); display: flex; align-items: end; gap: calc(1.2 * var(--u)); }
+.queue b { flex: none; width: calc(6.4 * var(--u)); height: calc(13 * var(--u)); border-radius: calc(3.2 * var(--u)) calc(3.2 * var(--u)) 0 0; background: var(--base); position: relative; }
+.queue b::before { content: ""; position: absolute; left: 18%; width: 64%; aspect-ratio: 1; top: calc(-4.6 * var(--u)); border-radius: 50%; background: inherit; }
+.queue b:nth-child(3n) { height: calc(10.5 * var(--u)); background: var(--extra); } .queue b:nth-child(4n+1) { height: calc(14.5 * var(--u)); background: var(--signal); }
+.line p { margin-top: calc(2 * var(--u)); max-width: calc(60 * var(--u)); }
+.end h2 { font-size: calc(7.2 * var(--u)); margin-top: calc(1 * var(--u)); max-width: calc(80 * var(--u)); } .end p { max-width: none; margin-top: calc(3 * var(--u)); font-size: calc(2.5 * var(--u)); }
+.end .made { position: absolute; left: calc(6 * var(--u)); bottom: calc(4 * var(--u)); margin: 0; font-size: calc(1.4 * var(--u)); }
+.end a { color: inherit; }
+@media print { .string { display: none; } }
+</style>
+</head>
+<body>
+<main class="deck">
+  <section class="night cover" data-layout="cover">
+    <h1 data-in>夜市教你的<br><mark>注意力課</mark></h1>
+    <p data-in>五分鐘，給每個需要賣東西的人</p>
+  </section>
+  <section class="split" data-layout="split">
+    <div><h2 data-in>只賣一樣的攤子，<br>最讓人記得</h2><p data-in>招牌寫十二樣，客人忙著讀。<br>只寫一樣，客人直接決定。</p></div>
+    <div class="board" data-in>蚵仔煎</div>
+  </section>
+  <section class="night" data-layout="steps">
+    <h2 data-in>每種感官，<br>都把你交給下一種</h2>
+    <ol class="path"><li data-in>香味</li><li data-in>鐵板聲</li><li data-in>暖光</li><li data-in>招牌</li></ol>
+  </section>
+  <section class="red price" data-layout="number">
+    <h2 data-in>價格也是<br>招牌的一部分</h2><p data-in>字大、整數、走道上就看得到。不必開口問，就不會有人因為不好意思問而走掉。</p>
+    <div class="tag" data-in>60<small>示意價格</small></div>
+  </section>
+  <section class="line" data-layout="picture">
+    <h2 data-in>排隊的人，就是最好的說明</h2><p data-in>陌生人願意等，比老闆自己說有力。<br>把證據放在遠遠就看得到的地方。</p>
+    <div class="queue" aria-hidden="true"><b data-in></b><b data-in></b><b data-in></b><b data-in></b><b data-in></b><b data-in></b><b data-in></b><b data-in></b><b data-in></b><b data-in></b><b data-in></b></div>
+  </section>
+  <section class="night end" data-layout="close">
+    <h2 data-in>下一檔活動，<br>只留<mark>一道菜</mark></h2><p data-in>今天就選好，其他的先從招牌上拿掉。</p>
+    <p class="made" data-in>ppt-personal by <a href="https://github.com/vanimartech">vanimartech</a></p>
+  </section>
+  <div class="string" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</main>
+<script>
+/* ENGINE. No dependencies. */
+(() => {
+  const root = document.documentElement;
+  const deck = document.querySelector('.deck');
+  const pages = [...deck.children].filter(el => el.tagName === 'SECTION');
+  let here = -1, writing = false;
+
+  // Entrance order follows the order in the HTML. Set style="--n:3" to override.
+  for (const page of pages)
+    page.querySelectorAll('[data-in]').forEach((el, i) => {
+      if (!el.style.getPropertyValue('--n')) el.style.setProperty('--n', i);
+    });
+
+  const show = (target) => {
+    const next = Math.min(pages.length - 1, Math.max(0, target));
+    if (next === here) return;
+    pages[here]?.removeAttribute('data-live');
+    pages[next].setAttribute('data-live', '');
+    here = next;
+    deck.dataset.page = next + 1;
+    if (location.hash !== '#' + (next + 1)) location.replace('#' + (next + 1));
+  };
+  const fromHash = () => show((Number(location.hash.slice(1)) || 1) - 1);
+
+  const write = (on) => {
+    writing = on;
+    root.classList.toggle('writing', on);
+    deck.querySelectorAll('h1, h2, h3, p, li, td, th, figcaption').forEach(el =>
+      on ? (el.contentEditable = 'true') : el.removeAttribute('contenteditable'));
+  };
+
+  const download = () => {
+    write(false);
+    const copy = root.cloneNode(true);
+    copy.removeAttribute('class');
+    copy.removeAttribute('data-check');
+    copy.querySelectorAll('[data-live]').forEach(el => el.removeAttribute('data-live'));
+    copy.querySelectorAll('.trouble').forEach(el => el.classList.remove('trouble'));
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(new Blob(['<!doctype html>\n', copy.outerHTML], { type: 'text/html' }));
+    link.download = document.title + '.html';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  };
+
+  // Layout check: text or pictures outside the slide, and text lying on other text.
+  const check = () => {
+    const found = [];
+    const note = (page, kind, el) => {
+      el.classList.add('trouble');
+      found.push({ slide: pages.indexOf(page) + 1, kind, text: el.textContent.trim().slice(0, 40) || el.tagName });
+    };
+    for (const page of pages) {
+      const frame = page.getBoundingClientRect();
+      const blocks = [];
+      for (const el of page.querySelectorAll('*')) {
+        if (el.closest('[data-bleed]')) continue;
+        const words = [...el.childNodes].filter(n => n.nodeType === 3 && n.data.trim());
+        const boxes = words.flatMap(n => {
+          const range = document.createRange();
+          range.selectNodeContents(n);
+          return [...range.getClientRects()];
+        });
+        if (el.matches('img, svg, video, canvas')) boxes.push(el.getBoundingClientRect());
+        if (boxes.some(b => b.width && (b.left < frame.left - 1 || b.top < frame.top - 1 || b.right > frame.right + 1 || b.bottom > frame.bottom + 1)))
+          note(page, 'outside', el);
+        if (words.length) blocks.push({ el, boxes });
+      }
+      blocks.forEach((a, i) => blocks.slice(i + 1).forEach(b => {
+        if (a.el.contains(b.el) || b.el.contains(a.el)) return;
+        const hit = a.boxes.some(p => b.boxes.some(q => {
+          const trim = (p.height + q.height) * .12; // line boxes are taller than the letters
+          return Math.min(p.right, q.right) - Math.max(p.left, q.left) > 2 &&
+                 Math.min(p.bottom, q.bottom) - Math.max(p.top, q.top) > trim;
+        }));
+        if (hit) note(page, 'overlap', b.el);
+      }));
+    }
+    root.dataset.check = JSON.stringify(found);
+    console.log(found.length ? JSON.stringify(found, null, 2) : 'Layout check: nothing found');
+    return found;
+  };
+
+  const act = {
+    next: () => show(here + 1), back: () => show(here - 1),
+    first: () => show(0), last: () => show(pages.length - 1),
+    full: () => document.fullscreenElement ? document.exitFullscreen() : root.requestFullscreen?.(),
+    write: () => write(true), check
+  };
+  const keys = {
+    ArrowRight: 'next', ArrowDown: 'next', PageDown: 'next', ' ': 'next', Enter: 'next',
+    ArrowLeft: 'back', ArrowUp: 'back', PageUp: 'back',
+    Home: 'first', End: 'last', f: 'full', e: 'write', c: 'check'
+  };
+
+  addEventListener('keydown', (ev) => {
+    const key = ev.key.length === 1 ? ev.key.toLowerCase() : ev.key;
+    if ((ev.ctrlKey || ev.metaKey) && key === 's') { ev.preventDefault(); return download(); }
+    if (writing) { if (key === 'Escape') write(false); return; }
+    if (ev.ctrlKey || ev.metaKey || ev.altKey || !keys[key]) return;
+    ev.preventDefault();
+    act[keys[key]]();
+  });
+
+  // Tap the left third to go back, anywhere else to go on. Drag sideways to swipe.
+  let down = null;
+  addEventListener('pointerdown', (ev) => { down = ev.isPrimary && ev.button === 0 ? ev : null; });
+  addEventListener('pointerup', (ev) => {
+    if (!down || writing || ev.target.closest('a, button, input, select, video, audio')) return;
+    const moved = ev.clientX - down.clientX;
+    if (Math.abs(moved) > 40) return moved < 0 ? act.next() : act.back();
+    if (!String(getSelection())) ev.clientX < innerWidth / 3 ? act.back() : act.next();
+  });
+  addEventListener('hashchange', fromHash);
+
+  root.classList.add('playing');
+  deck.style.touchAction = 'pan-y';
+  fromHash();
+  if (new URLSearchParams(location.search).has('check')) (document.fonts?.ready ?? Promise.resolve()).then(check);
+})();
+</script>
+</body>
+</html>
