@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 740" font-family="Avenir Next, Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Four slides from the night market example deck">
+<path fill="#1f2544" d="M0 0h640v360H0z"/>
+<path d="M0 9h640" stroke="#6b6f8c"/><ellipse cx="49" cy="26" rx="11" ry="13" fill="#ffb52e"/><ellipse cx="157" cy="26" rx="11" ry="13" fill="#6b6f8c"/><ellipse cx="265" cy="26" rx="11" ry="13" fill="#6b6f8c"/><ellipse cx="373" cy="26" rx="11" ry="13" fill="#6b6f8c"/><ellipse cx="481" cy="26" rx="11" ry="13" fill="#6b6f8c"/><ellipse cx="589" cy="26" rx="11" ry="13" fill="#6b6f8c"/>
+<text x="38" y="122" font-size="50" font-weight="900" fill="#f7ecd8">What a night</text>
+<text x="38" y="182" font-size="50" font-weight="900" fill="#f7ecd8">market knows</text>
+<text x="38" y="242" font-size="50" font-weight="900" fill="#ffb52e">about attention</text>
+<text x="38" y="298" font-size="17" font-weight="400" fill="#f7ecd8">Five minutes for anyone who has to sell something</text>
+<path fill="#f7ecd8" d="M660 0h640v360H660z"/>
+<path d="M660 9h640" stroke="#6b6f8c"/><ellipse cx="709" cy="26" rx="11" ry="13" fill="#ffb52e"/><ellipse cx="817" cy="26" rx="11" ry="13" fill="#ffb52e"/><ellipse cx="925" cy="26" rx="11" ry="13" fill="#6b6f8c"/><ellipse cx="1033" cy="26" rx="11" ry="13" fill="#6b6f8c"/><ellipse cx="1141" cy="26" rx="11" ry="13" fill="#6b6f8c"/><ellipse cx="1249" cy="26" rx="11" ry="13" fill="#6b6f8c"/>
+<text x="698" y="118" font-size="30" font-weight="900" fill="#1d1a26">The stall that</text>
+<text x="698" y="156" font-size="30" font-weight="900" fill="#1d1a26">sells one thing</text>
+<text x="698" y="194" font-size="30" font-weight="900" fill="#1d1a26">is the one</text>
+<text x="698" y="232" font-size="30" font-weight="900" fill="#1d1a26">you remember</text>
+<text x="698" y="272" font-size="14" font-weight="400" fill="#1d1a26">Twelve items on a board make people read.</text>
+<text x="698" y="293" font-size="14" font-weight="400" fill="#1d1a26">One item makes them decide.</text>
+<path fill="#cf3327" stroke="#1f2544" stroke-width="6" d="M1012 82h248v224h-248z"/>
+<text x="1136" y="188" font-size="45" font-weight="900" fill="#f7ecd8" text-anchor="middle">OYSTER</text>
+<text x="1136" y="238" font-size="45" font-weight="900" fill="#f7ecd8" text-anchor="middle">OMELET</text>
+<path fill="#1f2544" d="M0 380h640v360H0z"/>
+<path d="M0 389h640" stroke="#6b6f8c"/><ellipse cx="49" cy="406" rx="11" ry="13" fill="#ffb52e"/><ellipse cx="157" cy="406" rx="11" ry="13" fill="#ffb52e"/><ellipse cx="265" cy="406" rx="11" ry="13" fill="#ffb52e"/><ellipse cx="373" cy="406" rx="11" ry="13" fill="#6b6f8c"/><ellipse cx="481" cy="406" rx="11" ry="13" fill="#6b6f8c"/><ellipse cx="589" cy="406" rx="11" ry="13" fill="#6b6f8c"/>
+<text x="38" y="478" font-size="31" font-weight="900" fill="#f7ecd8">Every sense hands you</text>
+<text x="38" y="516" font-size="31" font-weight="900" fill="#f7ecd8">over to the next one</text>
+<path fill="#ffb52e" d="M38 644h135v52h-135z"/>
+<text x="47" y="666" font-size="13" font-weight="700" fill="#1d1a26">Smell</text>
+<path fill="#ffb52e" d="M181 622h135v74h-135z"/>
+<text x="190" y="644" font-size="13" font-weight="700" fill="#1d1a26">Sound of the grill</text>
+<path fill="#ffb52e" d="M324 600h135v96h-135z"/>
+<text x="333" y="622" font-size="13" font-weight="700" fill="#1d1a26">Warm light</text>
+<path fill="#cf3327" d="M467 578h135v118h-135z"/>
+<text x="476" y="600" font-size="13" font-weight="700" fill="#f7ecd8">The sign</text>
+<path fill="#cf3327" d="M660 380h640v360H660z"/>
+<path d="M660 389h640" stroke="#6b6f8c"/><ellipse cx="709" cy="406" rx="11" ry="13" fill="#ffb52e"/><ellipse cx="817" cy="406" rx="11" ry="13" fill="#ffb52e"/><ellipse cx="925" cy="406" rx="11" ry="13" fill="#ffb52e"/><ellipse cx="1033" cy="406" rx="11" ry="13" fill="#ffb52e"/><ellipse cx="1141" cy="406" rx="11" ry="13" fill="#6b6f8c"/><ellipse cx="1249" cy="406" rx="11" ry="13" fill="#6b6f8c"/>
+<text x="698" y="478" font-size="31" font-weight="900" fill="#f7ecd8">The price is</text>
+<text x="698" y="516" font-size="31" font-weight="900" fill="#f7ecd8">part of the sign</text>
+<text x="698" y="556" font-size="14" font-weight="400" fill="#f7ecd8">Large, round and visible from the walkway.</text>
+<text x="698" y="577" font-size="14" font-weight="400" fill="#f7ecd8">Nobody has to ask.</text>
+<g transform="rotate(-6 1140 575)"><path fill="#f7ecd8" d="M1062 480h188v192h-188l-30-96z"/>
+<text x="1150" y="600" font-size="90" font-weight="900" fill="#cf3327" text-anchor="middle">60</text>
+<text x="1150" y="636" font-size="14" font-weight="700" fill="#1d1a26" text-anchor="middle">sample price</text>
+</g></svg>
