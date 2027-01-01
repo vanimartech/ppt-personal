@@ -1,0 +1,190 @@
+<!doctype html>
+<!-- ppt-personal by vanimartech, MIT License -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TODO: deck title</title>
+<style>
+/* 1. STYLE SHEET OF THE DECK. Replace every value, then design the slides. */
+:root {
+  --paper: #ffffff;  --ink: #1a1a1a;  --base: #333333;
+  --signal: #b3261e; /* one meaning only: look here */
+  --extra: #00695c;
+  --head: "Avenir Next", "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --text: "Segoe UI", "Helvetica Neue", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --edge: 6;         /* margin, in units */
+  --pace: .6s;  --gap: .11s;
+}
+
+/* 2. ENGINE. One unit (--u) is 1% of the slide width. A slide is 100 x 56.25 units. */
+/* :where() keeps these defaults weak, so any class you write for a slide wins. */
+* { box-sizing: border-box; margin: 0; }
+body { background: #000; }
+.deck { --u: min(1vw, 1.77778vh); width: calc(100 * var(--u)); margin: auto; }
+:where(.deck > section) {
+  position: relative; overflow: hidden;
+  width: calc(100 * var(--u)); height: calc(56.25 * var(--u));
+  padding: calc(var(--edge) * var(--u));
+  background: var(--paper); color: var(--ink);
+  font: 400 calc(2.1 * var(--u)) / 1.55 var(--text);
+}
+:where(.deck) :where(h1, h2) { font-family: var(--head); font-weight: 900; line-height: 1.15; text-wrap: balance; }
+:where(.deck h1) { font-size: calc(8 * var(--u)); }
+:where(.deck h2) { font-size: calc(5 * var(--u)); }
+.deck img { max-width: 100%; }
+@media screen {
+  .playing { overflow: hidden; height: 100%; }
+  .playing .deck { position: fixed; inset: 0; height: calc(56.25 * var(--u)); }
+  .playing .deck > section { position: absolute; inset: 0; visibility: hidden; }
+  .playing .deck > section[data-live] { visibility: visible; }
+  .playing [data-live] [data-in] { animation: arrive var(--pace) cubic-bezier(.2, .8, .2, 1) backwards; animation-delay: calc(var(--n, 0) * var(--gap)); }
+  @keyframes arrive { from { opacity: 0; translate: 0 calc(2.5 * var(--u)); } }
+  .writing [contenteditable] { outline: 2px dashed var(--signal); outline-offset: 4px; }
+  .trouble { outline: 4px solid #f0f !important; }
+}
+@media (prefers-reduced-motion: reduce) { .deck * { animation: none !important; } }
+@page { size: 1280px 720px; margin: 0; }
+@media print {
+  .deck { --u: 12.8px; }
+  .deck > section { break-inside: avoid; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
+
+/* 3. SLIDES. Write the layouts of this deck here. */
+</style>
+</head>
+<body>
+<main class="deck">
+  <section data-layout="cover">
+    <h1 data-in>TODO: the promise of this talk</h1>
+    <p data-in>TODO: who it is for</p>
+  </section>
+  <section data-layout="statement">
+    <h2 data-in>TODO: one conclusion, as a full sentence</h2>
+    <p data-in>TODO: the evidence</p>
+  </section>
+</main>
+<script>
+/* ENGINE. No dependencies. */
+(() => {
+  const root = document.documentElement;
+  const deck = document.querySelector('.deck');
+  const pages = [...deck.children].filter(el => el.tagName === 'SECTION');
+  let here = -1, writing = false;
+
+  // Entrance order follows the order in the HTML. Set style="--n:3" to override.
+  for (const page of pages)
+    page.querySelectorAll('[data-in]').forEach((el, i) => {
+      if (!el.style.getPropertyValue('--n')) el.style.setProperty('--n', i);
+    });
+
+  const show = (target) => {
+    const next = Math.min(pages.length - 1, Math.max(0, target));
+    if (next === here) return;
+    pages[here]?.removeAttribute('data-live');
+    pages[next].setAttribute('data-live', '');
+    here = next;
+    deck.dataset.page = next + 1;
+    if (location.hash !== '#' + (next + 1)) location.replace('#' + (next + 1));
+  };
+  const fromHash = () => show((Number(location.hash.slice(1)) || 1) - 1);
+
+  const write = (on) => {
+    writing = on;
+    root.classList.toggle('writing', on);
+    deck.querySelectorAll('h1, h2, h3, p, li, td, th, figcaption').forEach(el =>
+      on ? (el.contentEditable = 'true') : el.removeAttribute('contenteditable'));
+  };
+
+  const download = () => {
+    write(false);
+    const copy = root.cloneNode(true);
+    copy.removeAttribute('class');
+    copy.removeAttribute('data-check');
+    copy.querySelectorAll('[data-live]').forEach(el => el.removeAttribute('data-live'));
+    copy.querySelectorAll('.trouble').forEach(el => el.classList.remove('trouble'));
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(new Blob(['<!doctype html>\n', copy.outerHTML], { type: 'text/html' }));
+    link.download = document.title + '.html';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  };
+
+  // Layout check: text or pictures outside the slide, and text lying on other text.
+  const check = () => {
+    const found = [];
+    const note = (page, kind, el) => {
+      el.classList.add('trouble');
+      found.push({ slide: pages.indexOf(page) + 1, kind, text: el.textContent.trim().slice(0, 40) || el.tagName });
+    };
+    for (const page of pages) {
+      const frame = page.getBoundingClientRect();
+      const blocks = [];
+      for (const el of page.querySelectorAll('*')) {
+        if (el.closest('[data-bleed]')) continue;
+        const words = [...el.childNodes].filter(n => n.nodeType === 3 && n.data.trim());
+        const boxes = words.flatMap(n => {
+          const range = document.createRange();
+          range.selectNodeContents(n);
+          return [...range.getClientRects()];
+        });
+        if (el.matches('img, svg, video, canvas')) boxes.push(el.getBoundingClientRect());
+        if (boxes.some(b => b.width && (b.left < frame.left - 1 || b.top < frame.top - 1 || b.right > frame.right + 1 || b.bottom > frame.bottom + 1)))
+          note(page, 'outside', el);
+        if (words.length) blocks.push({ el, boxes });
+      }
+      blocks.forEach((a, i) => blocks.slice(i + 1).forEach(b => {
+        if (a.el.contains(b.el) || b.el.contains(a.el)) return;
+        const hit = a.boxes.some(p => b.boxes.some(q => {
+          const trim = (p.height + q.height) * .12; // line boxes are taller than the letters
+          return Math.min(p.right, q.right) - Math.max(p.left, q.left) > 2 &&
+                 Math.min(p.bottom, q.bottom) - Math.max(p.top, q.top) > trim;
+        }));
+        if (hit) note(page, 'overlap', b.el);
+      }));
+    }
+    root.dataset.check = JSON.stringify(found);
+    console.log(found.length ? JSON.stringify(found, null, 2) : 'Layout check: nothing found');
+    return found;
+  };
+
+  const act = {
+    next: () => show(here + 1), back: () => show(here - 1),
+    first: () => show(0), last: () => show(pages.length - 1),
+    full: () => document.fullscreenElement ? document.exitFullscreen() : root.requestFullscreen?.(),
+    write: () => write(true), check
+  };
+  const keys = {
+    ArrowRight: 'next', ArrowDown: 'next', PageDown: 'next', ' ': 'next', Enter: 'next',
+    ArrowLeft: 'back', ArrowUp: 'back', PageUp: 'back',
+    Home: 'first', End: 'last', f: 'full', e: 'write', c: 'check'
+  };
+
+  addEventListener('keydown', (ev) => {
+    const key = ev.key.length === 1 ? ev.key.toLowerCase() : ev.key;
+    if ((ev.ctrlKey || ev.metaKey) && key === 's') { ev.preventDefault(); return download(); }
+    if (writing) { if (key === 'Escape') write(false); return; }
+    if (ev.ctrlKey || ev.metaKey || ev.altKey || !keys[key]) return;
+    ev.preventDefault();
+    act[keys[key]]();
+  });
+
+  // Tap the left third to go back, anywhere else to go on. Drag sideways to swipe.
+  let down = null;
+  addEventListener('pointerdown', (ev) => { down = ev.isPrimary && ev.button === 0 ? ev : null; });
+  addEventListener('pointerup', (ev) => {
+    if (!down || writing || ev.target.closest('a, button, input, select, video, audio')) return;
+    const moved = ev.clientX - down.clientX;
+    if (Math.abs(moved) > 40) return moved < 0 ? act.next() : act.back();
+    if (!String(getSelection())) ev.clientX < innerWidth / 3 ? act.back() : act.next();
+  });
+  addEventListener('hashchange', fromHash);
+
+  root.classList.add('playing');
+  deck.style.touchAction = 'pan-y';
+  fromHash();
+  if (new URLSearchParams(location.search).has('check')) (document.fonts?.ready ?? Promise.resolve()).then(check);
+})();
+</script>
+</body>
+</html>
